@@ -10,6 +10,7 @@ resources:
 
   # Load Balancing & Networking
   - tailscale-operator/applicationset.yaml
+  - kube-vip/applicationset.yaml
   - traefik/applicationset.yaml
   - synology-csi/applicationset.yaml
 

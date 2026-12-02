@@ -1,0 +1,25 @@
+---
+# LAN DNS for home clients (handed out by the EdgeRouter's DHCP).
+apiVersion: v1
+kind: Service
+metadata:
+  name: pihole-dns-lan
+  namespace: prod-infra
+  annotations:
+    kube-vip.io/loadbalancerIPs: 192.168.62.201
+spec:
+  type: LoadBalancer
+  loadBalancerClass: kube-vip.io/kube-vip-class
+  externalTrafficPolicy: Local
+  selector:
+    app: pihole
+    release: pihole
+  ports:
+    - name: dns-udp
+      port: 53
+      targetPort: dns-udp
+      protocol: UDP
+    - name: dns-tcp
+      port: 53
+      targetPort: dns
+      protocol: TCP

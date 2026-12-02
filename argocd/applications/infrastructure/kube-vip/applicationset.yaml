@@ -1,0 +1,63 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: kube-vip
+  namespace: argocd
+spec:
+  generators:
+    - list:
+        elements:
+          - name: kube-vip
+            chart: kube-vip
+            chartVersion: 0.11.2
+            namespace: kube-system
+            repoURL: https://kube-vip.github.io/helm-charts/
+
+  template:
+    metadata:
+      name: "{{name}}"
+      namespace: argocd
+    spec:
+      project: default
+
+      sources:
+        - repoURL: "{{repoURL}}"
+          chart: "{{chart}}"
+          targetRevision: "{{chartVersion}}"
+          helm:
+            values: |
+              env:
+                vip_interface: ens18
+                vip_arp: "true"
+                lb_enable: "false"
+                svc_enable: "true"
+                # Per-service election so externalTrafficPolicy: Local VIPs land on the node running the pod.
+                svc_election: "true"
+                # Ignore classless LoadBalancer Services; LAN Services opt in via loadBalancerClass.
+                lb_class_only: "true"
+              resources:
+                requests:
+                  cpu: 10m
+                  memory: 32Mi
+                limits:
+                  memory: 64Mi
+
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "{{namespace}}"
+
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true
+
+        retry:
+          limit: 5
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 3m
