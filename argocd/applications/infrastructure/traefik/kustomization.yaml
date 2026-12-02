@@ -6,3 +6,4 @@ resources:
   - basic-auth-secret.yaml
   - authentik-forward-auth.yaml
   - linktree-reddy-redirect.yaml
+  - traefik-lan-service.yaml

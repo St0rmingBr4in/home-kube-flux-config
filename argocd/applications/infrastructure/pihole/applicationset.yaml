@@ -13,6 +13,7 @@ spec:
             chartVersion: 2.38.0
             namespace: prod-infra
             repoURL: https://mojo2600.github.io/pihole-kubernetes/
+            manifestPath: argocd/applications/infrastructure/pihole
 
   template:
     metadata:
@@ -49,7 +50,9 @@ spec:
               DNS2: "1.0.0.1"
               dnsmasq:
                 upstreamServers: []
-                customDnsEntries: []
+                customDnsEntries:
+                  # Keep LAN Jellyfin traffic off the inlet hairpin (traefik-lan VIP).
+                  - address=/jellyfin.st0rmingbr4in.com/192.168.62.200
               admin:
                 enabled: true
               livenessProbe:
@@ -69,6 +72,10 @@ spec:
               monitoring:
                 podMonitor:
                   enabled: false
+
+        - repoURL: https://github.com/St0rmingBr4in/home-kube-flux-config
+          targetRevision: HEAD
+          path: "{{manifestPath}}"
 
       destination:
         server: https://kubernetes.default.svc

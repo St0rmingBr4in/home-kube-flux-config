@@ -397,7 +397,8 @@ service {
             authoritative disable
             subnet 192.168.69.0/24 {
                 default-router 192.168.69.1
-                dns-server 8.8.8.8
+                dns-server 192.168.62.201
+                dns-server 192.168.42.42
                 lease 86400
                 start 192.168.69.10 {
                     stop 192.168.69.100
