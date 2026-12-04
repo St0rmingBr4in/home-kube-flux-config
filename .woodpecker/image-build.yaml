@@ -23,7 +23,7 @@ when:
 # later step, so it requests the heaviest step's CPU. Same image as Woodpecker's default.
 clone:
   - name: clone
-    image: docker.io/woodpeckerci/plugin-git:2.11.0@sha256:9802cb7852dcf31f9c5c1d1ddeadfb9002d4fae85751f7b6a792eedb267bcc59
+    image: docker.io/woodpeckerci/plugin-git:2.12.0@sha256:b49127ebd592cde07fb7a08c68025b1ea2f44f21cd4bd1440dbfe042a02c1581
     backend_options:
       kubernetes:
         resources:
