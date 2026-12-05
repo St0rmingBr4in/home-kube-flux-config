@@ -6,7 +6,7 @@ roles:
 
 collections:
   - name: community.general
-    version: 13.5.2
+    version: 14.0.0
   - name: ansible.posix
     version: 2.2.2
   - name: ansible.netcommon
