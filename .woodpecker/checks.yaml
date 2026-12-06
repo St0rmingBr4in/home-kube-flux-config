@@ -72,7 +72,7 @@ steps:
 
   - name: yamllint
     depends_on: []
-    image: docker.io/st0rmingbr4in/ci-ansible:latest@sha256:bfa7f97dae0c8354d1a003c30d944dae95c863eb3e2ce88b7deaaad9a7be96c1
+    image: docker.io/st0rmingbr4in/ci-ansible:latest@sha256:b2cb0bf8e5ddb20b32100485ee1281cde54ca916e34e4c75cd463c649946e340
     commands:
       - sh ci/step-timeout.sh 300
       - yamllint -c .yamllint.yml .
@@ -142,7 +142,7 @@ steps:
 
   - name: ansible-lint
     depends_on: []
-    image: docker.io/st0rmingbr4in/ci-ansible:latest@sha256:bfa7f97dae0c8354d1a003c30d944dae95c863eb3e2ce88b7deaaad9a7be96c1
+    image: docker.io/st0rmingbr4in/ci-ansible:latest@sha256:b2cb0bf8e5ddb20b32100485ee1281cde54ca916e34e4c75cd463c649946e340
     environment:
       HOME: /root
       # Ansible rejects an empty vault password at startup; lint never decrypts, so no Vault needed.
