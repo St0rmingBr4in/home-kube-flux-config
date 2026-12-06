@@ -12,6 +12,8 @@ k3s_server:
     - traefik
     - local-path
     - local-storage
+    # Unused, and its v1.37.3 HelmChart retries a failing upgrade forever (k3s-io/k3s#15101).
+    - gateway-api-crd
   tls-san:
     - 192.168.72.2
   kubelet-arg:
