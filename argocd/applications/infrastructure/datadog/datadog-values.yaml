@@ -63,6 +63,10 @@ datadog:
     enabled: true
     serviceEndpoints: true
 
+  # Host port so Home Assistant's DogStatsD integration (VM outside the cluster) can send metrics
+  dogstatsd:
+    useHostPort: true
+
   # APM tracing
   apm:
     enabled: true
