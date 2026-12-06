@@ -106,7 +106,7 @@ ci-report: ## Report pipeline to Datadog CI Visibility (no-op outside GitHub Act
 		echo "==> Reporting pipeline to Datadog CI Visibility"; \
 		DATADOG_SITE=$(DD_SITE) npx --yes @datadog/datadog-ci@latest tag \
 			--level pipeline \
-			--tags "service:home-kube-flux-config,env:ci,team:st0rmingbr4in"; \
+			--tags "service:homelab,env:ci,team:st0rmingbr4in"; \
 	fi
 
 # ── Terraform: Authentik ──────────────────────────────────────────────────────

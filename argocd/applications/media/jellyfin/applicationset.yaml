@@ -107,7 +107,7 @@ spec:
                 # Traefik serves TLS from its default wildcard cert (same as the other
                 # media apps) — no per-ingress secret needed.
                 tls: []
-        - repoURL: https://github.com/St0rmingBr4in/home-kube-flux-config
+        - repoURL: https://github.com/St0rmingBr4in/homelab
           targetRevision: HEAD
           path: "{{manifestPath}}"
 
