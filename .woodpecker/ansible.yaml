@@ -33,7 +33,7 @@ clone:
 
 steps:
   - name: ansible-inlet
-    image: docker.io/st0rmingbr4in/ci-ansible:latest@sha256:5b2c6522e56a11601d43198acafb2c9e7c04fd4d1bddc027ce8d36b3fd06a44f
+    image: docker.io/st0rmingbr4in/ci-ansible:latest@sha256:bfa7f97dae0c8354d1a003c30d944dae95c863eb3e2ce88b7deaaad9a7be96c1
     when:
       - path:
           - "ansible/ansible.cfg"
@@ -104,7 +104,7 @@ steps:
           ad.datadoghq.com/tags: '["git.commit.sha:${CI_COMMIT_SHA}","ci.pipeline.name:ci/ansible"]'
 
   - name: ansible-k3s
-    image: docker.io/st0rmingbr4in/ci-ansible:latest@sha256:5b2c6522e56a11601d43198acafb2c9e7c04fd4d1bddc027ce8d36b3fd06a44f
+    image: docker.io/st0rmingbr4in/ci-ansible:latest@sha256:bfa7f97dae0c8354d1a003c30d944dae95c863eb3e2ce88b7deaaad9a7be96c1
     when:
       - path:
           - "ansible/ansible.cfg"
