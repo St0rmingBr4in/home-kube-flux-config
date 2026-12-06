@@ -1,0 +1,30 @@
+---
+# Home Assistant runs as a HAOS VM on asarim, outside the cluster.
+apiVersion: v1
+kind: Service
+metadata:
+  name: home-assistant
+spec:
+  type: ExternalName
+  externalName: homeassistant.vms.st0rmingbr4in.com
+  ports:
+    - name: http
+      port: 8123
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: home-assistant
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: home-assistant.st0rmingbr4in.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: home-assistant
+                port:
+                  number: 8123
