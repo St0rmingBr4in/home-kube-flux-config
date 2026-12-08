@@ -43,7 +43,7 @@ spec:
             - kubernetes
       initContainers:
         - name: vpn-kill-switch
-          image: alpine:3.21
+          image: alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
           securityContext:
             runAsUser: 0
             capabilities:
@@ -75,7 +75,7 @@ spec:
         # Qt only treats a lockfile as stale if it was written by the same
         # hostname, so a new pod's qbittorrent exits forever on the old pod's lock.
         - name: clear-stale-lock
-          image: alpine:3.21
+          image: alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
           command: [rm, -f, /config/qBittorrent/lockfile, /config/qBittorrent/ipc-socket]
           volumeMounts:
             - name: config
