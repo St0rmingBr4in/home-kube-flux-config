@@ -24,7 +24,7 @@ spec:
     spec:
       containers:
         - name: bazarr
-          image: lscr.io/linuxserver/bazarr:1.6.2@sha256:77e30b8d0b2c2c5e23b011bb14b37ca590f17627bf2f0b4852323a3e6acd3ec6
+          image: lscr.io/linuxserver/bazarr:1.6.2@sha256:0cefde35456b7091f6431186d125f70b979584f1761b88e06656384a8e53fada
           # PUID/PGID make Bazarr write as the media-owner uid (1025 owns the bulk
           # of /tv/Series, incl. Nichijou) and group `users` (gid 100). This is the
           # fix for "Error saving Subtitles file to disk ... Permission denied": the
