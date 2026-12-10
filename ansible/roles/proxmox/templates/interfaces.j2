@@ -1,0 +1,29 @@
+# Managed by Ansible (roles/proxmox): changes made here or in the Proxmox UI are overwritten.
+
+auto lo
+iface lo inet loopback
+{% for nic in proxmox_nics %}
+
+iface {{ nic }} inet manual
+{% endfor %}
+
+auto vmbr0
+iface vmbr0 inet manual
+	bridge-ports {{ proxmox_bridge_port }}
+	bridge-stp off
+	bridge-fd 0
+	bridge-vlan-aware yes
+	bridge-vids 2-4094
+{% for vid, address in proxmox_vlans.items() %}
+
+auto vmbr0.{{ vid }}
+{% if address %}
+iface vmbr0.{{ vid }} inet static
+	address {{ address }}
+{% if vid == proxmox_management_vlan %}
+	gateway {{ proxmox_gateway }}
+{% endif %}
+{% else %}
+iface vmbr0.{{ vid }} inet manual
+{% endif %}
+{% endfor %}

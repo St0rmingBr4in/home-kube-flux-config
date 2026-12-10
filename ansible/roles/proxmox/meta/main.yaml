@@ -1,0 +1,11 @@
+---
+galaxy_info:
+  author: St0rmingBr4in
+  description: Proxmox VE node network (VLAN-aware vmbr0) and joining the home-lab cluster
+  license: MIT
+  min_ansible_version: "2.15"
+  platforms:
+    - name: Debian
+      versions:
+        - trixie
+dependencies: []

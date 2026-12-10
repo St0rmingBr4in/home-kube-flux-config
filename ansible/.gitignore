@@ -4,3 +4,4 @@ roles/*
 !roles/rb260gsp/
 !roles/crs310/
 !roles/updates/
+!roles/proxmox/
