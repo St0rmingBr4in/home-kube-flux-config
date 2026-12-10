@@ -47,11 +47,6 @@
           [Install]
           WantedBy=multi-user.target
 
-    - name: Remove the hand-made drop-in now folded into the unit
-      ansible.builtin.file:
-        path: /etc/systemd/system/bmc-init.service.d
-        state: absent
-
     - name: Enable the fan unit
       ansible.builtin.systemd_service:
         name: bmc-init
