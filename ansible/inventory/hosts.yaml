@@ -13,7 +13,24 @@ all:
     proxmox:
       hosts:
         asarim.hard.st0rmingbr4in.com:
+          proxmox_nics: [eno1, eno2, eno3, eno4]
+          proxmox_bridge_port: eno1
+          proxmox_vlans:
+            42: 192.168.42.41/24
+            72:
         pve-5.hard.st0rmingbr4in.com:
+          proxmox_nics: [enp1s0]
+          proxmox_bridge_port: enp1s0
+          proxmox_vlans:
+            69: 192.168.69.50/24
+            42: 192.168.42.35/24
+            72:
+        revali.hard.st0rmingbr4in.com:
+          proxmox_nics: [nic0, nic1, nic2]
+          proxmox_bridge_port: nic2
+          proxmox_vlans:
+            42: 192.168.42.36/24
+            72:
     proxmox_guests:
       hosts:
         # UniFi controller CT on asarim; the router reserves this address (config.boot.j2).

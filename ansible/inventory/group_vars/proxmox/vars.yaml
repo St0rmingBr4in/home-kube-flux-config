@@ -1,3 +1,9 @@
 ---
 ansible_user: root
 updates_weekly_full: false
+# VLAN 42 carries management and corosync; its address on each node is the cluster link.
+proxmox_management_vlan: 42
+proxmox_management_address: "{{ proxmox_vlans[proxmox_management_vlan] | split('/') | first }}"
+proxmox_gateway: 192.168.42.1
+# Existing member that new nodes join through.
+proxmox_join_node: pve-5.hard.st0rmingbr4in.com
