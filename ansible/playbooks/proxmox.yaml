@@ -1,0 +1,59 @@
+---
+# Run by hand. One node at a time: a network reload or a join must never hit two nodes at once.
+- name: Configure Proxmox VE nodes
+  hosts: proxmox
+  serial: 1
+  gather_facts: false
+  roles:
+    - role: proxmox
+
+# asarim's iDRAC replaces its automatic fan curve with a fixed speed at every boot. In-band
+# (/dev/ipmi0) so it needs neither the iDRAC's network port nor its password.
+- name: Pin asarim's fan speed
+  hosts: asarim.hard.st0rmingbr4in.com
+  gather_facts: false
+  tasks:
+    - name: Install ipmitool
+      ansible.builtin.apt:
+        name: ipmitool
+        state: present
+
+    - name: Install the fan script
+      ansible.builtin.copy:
+        dest: /usr/local/bin/run_bmc_command.sh
+        mode: "0755"
+        content: |
+          #!/bin/bash
+          set -ex
+          # Dell OEM raw commands: manual fan control, then every fan at 0x14 (20%).
+          ipmitool raw 0x30 0x30 0x01 0x00
+          ipmitool raw 0x30 0x30 0x02 0xff 0x14
+
+    - name: Install the boot unit
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/bmc-init.service
+        mode: "0644"
+        content: |
+          [Unit]
+          Description=Set fixed iDRAC fan speed
+          # The IPMI kernel modules provide /dev/ipmi0.
+          After=systemd-modules-load.service
+
+          [Service]
+          Type=oneshot
+          ExecStart=/usr/local/bin/run_bmc_command.sh
+          RemainAfterExit=true
+
+          [Install]
+          WantedBy=multi-user.target
+
+    - name: Remove the hand-made drop-in now folded into the unit
+      ansible.builtin.file:
+        path: /etc/systemd/system/bmc-init.service.d
+        state: absent
+
+    - name: Enable the fan unit
+      ansible.builtin.systemd_service:
+        name: bmc-init
+        enabled: true
+        daemon_reload: true
