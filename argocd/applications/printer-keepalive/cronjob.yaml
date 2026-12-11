@@ -1,0 +1,60 @@
+---
+# Prints a colour page twice a month on the Canon G4070 so its inkjet nozzles don't dry out.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: printer-keepalive
+  labels:
+    app.kubernetes.io/name: printer-keepalive
+    app.kubernetes.io/instance: printer-keepalive
+spec:
+  schedule: "0 11 1,15 * *"
+  timeZone: Europe/Paris
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      # A retry prints another page, so retry only a couple of times.
+      backoffLimit: 2
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: printer-keepalive
+            app.kubernetes.io/instance: printer-keepalive
+        spec:
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 100
+          containers:
+            - name: print
+              image: curlimages/curl:8.23.0@sha256:3fb7e13e5d179a845c97d78204f3f1064d1907037f26a3ebf91710571151fd93
+              command: ["/bin/sh", "/page/print.sh"]
+              env:
+                # Reserved for the printer's MAC in the EdgeRouter's guest DHCP pool.
+                - name: PRINTER_IP
+                  value: 192.168.69.12
+                - name: PAGE
+                  value: /page/page.jpg
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+              volumeMounts:
+                - name: page
+                  mountPath: /page
+                  readOnly: true
+                - name: tmp
+                  mountPath: /tmp
+              resources:
+                limits:
+                  memory: 64Mi
+                requests:
+                  cpu: 10m
+                  memory: 32Mi
+          volumes:
+            - name: page
+              configMap:
+                name: printer-keepalive
+            - name: tmp
+              emptyDir: {}
