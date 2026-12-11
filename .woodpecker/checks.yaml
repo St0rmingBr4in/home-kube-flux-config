@@ -198,7 +198,8 @@ steps:
         fi
         mkdir -p /tmp/render/base-src
         git archive "$$BASE" | tar -x -C /tmp/render/base-src
-        python3 ci/argocd-render.py /tmp/render/base-src /tmp/render/base \
+        # The base's own script: the head one may reject the base's manifests (e.g. a renamed OWN_REPO).
+        python3 /tmp/render/base-src/ci/argocd-render.py /tmp/render/base-src /tmp/render/base \
           || echo "WARNING: base render had errors; the diff below may be incomplete."
         CHANGED=$(diff -qrN /tmp/render/base /tmp/render/head | awk '{print $$2}' | xargs -rn1 basename | sed 's/\.yaml$$//' | tr '\n' ' ')
         echo "Apps with changed manifests vs $$BASE: $${CHANGED:-none}"

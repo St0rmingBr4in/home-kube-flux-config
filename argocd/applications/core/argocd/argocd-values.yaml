@@ -88,9 +88,9 @@ configs:
 
     # Repository configuration for self-management
     repositories: |
-      - name: home-kube-flux-config
+      - name: homelab
         type: git
-        url: https://github.com/St0rmingBr4in/home-kube-flux-config
+        url: https://github.com/St0rmingBr4in/homelab
 
     # Service account for PostSync/SyncFail health hooks
     accounts.health-hook: apiKey

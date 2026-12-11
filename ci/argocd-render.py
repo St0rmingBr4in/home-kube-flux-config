@@ -16,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import yaml
 
-OWN_REPO = "https://github.com/St0rmingBr4in/home-kube-flux-config"
+OWN_REPO = "https://github.com/St0rmingBr4in/homelab"
 PLACEHOLDER = re.compile(r"\{\{\s*(\w+)\s*\}\}")
 # The Datadog chart stamps a fresh id/time on every render; pin them so diffs stay quiet.
 # LibYAML's C parser: the pure-Python one is ~8x slower, and CI nodes have slow vCPUs.

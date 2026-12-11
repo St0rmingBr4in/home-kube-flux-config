@@ -30,10 +30,10 @@ spec:
           helm:
             valueFiles:
               - $values/{{valuesPath}}
-        - repoURL: https://github.com/St0rmingBr4in/home-kube-flux-config
+        - repoURL: https://github.com/St0rmingBr4in/homelab
           targetRevision: HEAD
           ref: values
-        - repoURL: https://github.com/St0rmingBr4in/home-kube-flux-config
+        - repoURL: https://github.com/St0rmingBr4in/homelab
           targetRevision: HEAD
           path: "{{manifestPath}}"
 

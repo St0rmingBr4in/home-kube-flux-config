@@ -10,7 +10,7 @@ description: >
   k3s_release_version, Terraform required_providers version or image tag.
 ---
 
-# Bumping versions in home-kube-flux-config
+# Bumping versions in homelab
 
 ## Version policy
 
