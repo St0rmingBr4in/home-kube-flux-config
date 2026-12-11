@@ -51,7 +51,7 @@ spec:
                 # Synology iSCSI volumes do not honour fsGroup; chown at startup.
                 initContainers:
                   - name: fix-permissions
-                    image: alpine:3.21
+                    image: alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
                     command: ["chown", "-R", "1000:1000", "/var/lib/woodpecker"]
                     securityContext:
                       runAsUser: 0
